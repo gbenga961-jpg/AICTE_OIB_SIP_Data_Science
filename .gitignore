@@ -1,0 +1,40 @@
+﻿# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# VS Code workspace settings
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Original datasets (add only when licensing permits)
+task_*/data/raw/*
+!task_*/data/raw/README.md
+
+# Processed datasets
+task_*/data/processed/*
+!task_*/data/processed/README.md
+
+# Generated model files
+task_*/outputs/models/*
+!task_*/outputs/models/README.md
