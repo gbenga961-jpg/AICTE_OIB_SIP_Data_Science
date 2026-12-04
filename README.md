@@ -19,7 +19,7 @@ The internship provides hands-on experience in data analysis, data preprocessing
 |---|---|---|---|
 | 01 | Iris Flower Classification | Exploratory analysis and machine learning classification of Iris flower species. | Completed |
 | 02 | Unemployment Analysis with Python | Analysis of unemployment trends, regional differences, and changes during the COVID-19 period in India. | Completed |
-| 03 | Car Price Prediction | Analysis and prediction of car prices using machine learning. | Upcoming |
+| 03 | Car Price Prediction | Analysis and prediction of car prices using machine learning. | Completed |
 | 04 | Spam Detection | Classification of messages as spam or non-spam. | Upcoming |
 | 05 | Sales Prediction | Analysis and prediction of sales using machine learning. | Upcoming |
 
@@ -105,6 +105,55 @@ The datasets have different structures and coverage periods. The first includes 
 
 ---
 
+## Project 3: Car Price Prediction
+
+**Objective:** Analyse used-car listing data and develop machine learning regression models to predict selling prices based on vehicle characteristics.
+
+**Dataset:** Vehicle dataset from CarDekho, containing 4,340 records and eight original columns. The dataset was obtained from [Kaggle – Vehicle Dataset from CarDekho](https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho).
+
+### Work Completed
+
+- Loaded and inspected the dataset, examining its structure, data types, descriptive statistics, and data quality.
+- Investigated missing values, duplicate records, unusual values, and categorical inconsistencies.
+- Removed 763 exact duplicate records, leaving 3,577 observations for analysis.
+- Performed feature engineering by extracting vehicle brands and calculating car age using 2020 as the reference year.
+- Conducted exploratory data analysis to examine selling-price distributions, fuel-type differences, and the relationship between car age and selling price.
+- Examined numerical correlations and addressed the redundancy between vehicle year and engineered car age.
+- Prepared numerical and categorical features using a Scikit-learn preprocessing pipeline with one-hot encoding.
+- Split the data into training and testing sets using an 80:20 ratio.
+- Trained and evaluated Linear Regression and Random Forest regression models.
+- Compared model performance using Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R-squared (R²).
+- Examined Random Forest feature importance, prediction residuals, actual-versus-predicted values, and errors across selling-price ranges.
+- Applied five-fold cross-validation to assess model performance across multiple training subsets.
+
+### Key Findings
+
+- Removing 763 exact duplicate records reduced the dataset from 4,340 to 3,577 observations.
+- The selling-price distribution was strongly positively skewed, with a skewness value of approximately **5.45**.
+- Vehicle age and kilometres driven showed negative correlations with selling price, while vehicle year showed a positive correlation.
+- Random Forest outperformed Linear Regression on the test dataset across all three evaluation metrics.
+- Random Forest achieved a test MAE of approximately **₹158,390.45**, RMSE of **₹364,646.56**, and R² of **0.5872**.
+- The three most important encoded features were transmission type, car age, and kilometres driven.
+- Prediction errors were substantially larger among higher-priced vehicles, although some of the higher-price groups contained relatively few observations.
+- Five-fold cross-validation produced a mean R² of approximately **0.6531**.
+
+### Limitations and Considerations
+
+- The dataset does not provide a unique listing identifier; therefore, identical records were treated as duplicates during cleaning, although they could represent separate genuine listings.
+- Car age was calculated using 2020 as a reference year because a specific listing date was not available.
+- The dataset does not include all factors that may influence selling prices, such as detailed vehicle condition, exact model variants, and maintenance history.
+- Some categorical features contain rare categories, which may limit the model's ability to learn reliable patterns for those categories.
+- The test-set performance was less favourable than the average cross-validation performance; this difference should be considered when interpreting model generalisation.
+- Feature importance indicates the model's reliance on encoded features, not causal relationships.
+- The results are based on the available dataset and should not be treated as guaranteed market valuations.
+
+**Notebook:** [03_car_price_prediction.ipynb](task_03_car_price_prediction/notebooks/03_car_price_prediction.ipynb)
+
+**Dataset source:** [Kaggle – Vehicle Dataset from CarDekho](https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho)
+
+
+---
+
 ## Tools and Technologies
 
 The projects use or may use the following tools and technologies as the internship progresses:
@@ -156,12 +205,9 @@ Through these projects, I am developing practical experience in:
 - Comparing models and interpreting their limitations.
 - Organising projects and maintaining version control with Git and GitHub.
 
-## Project Progress
 
-**Completed: 2 of 5 projects**
 
+
+
+**Completed: 3 of 5 projects**
 This repository will be updated as I progress through the remaining internship assignments.
-
----
-
-*Part of my learning and practical project work for the AICTE OIB-SIP Data Science Internship Program.*
