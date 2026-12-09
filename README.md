@@ -20,7 +20,7 @@ The internship provides hands-on experience in data analysis, data preprocessing
 | 01 | Iris Flower Classification | Exploratory analysis and machine learning classification of Iris flower species. | Completed |
 | 02 | Unemployment Analysis with Python | Analysis of unemployment trends, regional differences, and changes during the COVID-19 period in India. | Completed |
 | 03 | Car Price Prediction | Analysis and prediction of car prices using machine learning. | Completed |
-| 04 | Spam Detection | Classification of messages as spam or non-spam. | Upcoming |
+| 04 | SMS Spam Detection | Text preprocessing, TF-IDF feature extraction, and machine learning classification of SMS messages. | Completed |
 | 05 | Sales Prediction | Analysis and prediction of sales using machine learning. | Upcoming |
 
 ---
@@ -154,6 +154,76 @@ The datasets have different structures and coverage periods. The first includes 
 
 ---
 
+
+---
+
+## Project 4: SMS Spam Detection with Machine Learning
+
+**Objective:** Develop machine learning classification models to distinguish spam messages from legitimate messages (ham) using text preprocessing and TF-IDF feature extraction.
+
+**Dataset:** UCI SMS Spam Collection dataset, containing 5,574 English SMS messages:
+- 4,827 ham messages (86.60%).
+- 747 spam messages (13.40%).
+
+**Note:** Although the official internship task is titled Email Spam Detection, the supplied dataset contains SMS messages. Therefore, this project evaluates SMS spam classification and does not establish performance on email data.
+
+### Work Completed
+
+- Loaded and validated the SMS Spam Collection dataset.
+- Investigated discrepancies in the initial data-loading results and verified the complete 5,574 records.
+- Examined class distribution and message-length characteristics.
+- Conducted exploratory text analysis, including word-frequency and token investigations.
+- Preprocessed message text and investigated messages that became empty during the initial preprocessing process.
+- Split the dataset into training and testing subsets.
+- Applied Term Frequency–Inverse Document Frequency (TF-IDF) to transform text messages into numerical features.
+- Developed two classification models: Multinomial Naive Bayes and Logistic Regression.
+- Evaluated model performance using accuracy, precision, recall, F1-score, and confusion matrices.
+- Applied five-fold cross-validation to examine model performance across different training subsets.
+- Compared model results and documented limitations and recommendations.
+
+### Model Evaluation Results
+
+The following results were obtained on the held-out test dataset:
+
+| Evaluation Metric | Multinomial Naive Bayes | Logistic Regression |
+|---|---:|---:|
+| Accuracy | 97.31% | 97.67% |
+| Spam Precision | 100.00% | 100.00% |
+| Spam Recall | 79.87% | 82.55% |
+| Spam F1-score | 88.81% | 90.44% |
+
+### Cross-Validation Results
+
+Five-fold cross-validation produced the following mean scores:
+
+| Evaluation Metric | Multinomial Naive Bayes | Logistic Regression |
+|---|---:|---:|
+| Accuracy | 96.61% | 96.08% |
+| Spam Precision | 99.78% | 98.05% |
+| Spam Recall | 74.93% | 72.25% |
+| Spam F1-score | 85.55% | 83.15% |
+
+### Key Findings
+
+- The dataset contained an imbalanced class distribution, with ham messages representing 86.60% and spam messages 13.40%.
+- Both models achieved strong test-set classification performance.
+- Both models achieved 100% spam precision on the held-out test set.
+- Logistic Regression achieved higher test accuracy, spam recall, and spam F1-score than Multinomial Naive Bayes.
+- Multinomial Naive Bayes achieved higher mean cross-validation scores across the reported evaluation metrics.
+- The difference between the test-set and cross-validation results highlights the importance of evaluating model performance across multiple data splits.
+
+### Limitations and Considerations
+
+- The dataset contains SMS messages, not email messages; the findings should not automatically be generalised to email spam detection.
+- The dataset has an imbalanced class distribution, which makes accuracy alone insufficient for evaluating classification performance.
+- The models were evaluated using a particular dataset and experimental setup; performance on new messages may differ.
+- The cross-validation and held-out test results provide different perspectives on model performance and should be interpreted together.
+- The project is an educational machine learning exercise and does not represent a production-ready spam filtering system.
+
+**Notebook:** [04_sms_spam_detection.ipynb](task_04_spam_detection/notebooks/04_sms_spam_detection.ipynb)
+
+**Dataset source:** [UCI Machine Learning Repository – SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+
 ## Tools and Technologies
 
 The projects use or may use the following tools and technologies as the internship progresses:
@@ -209,5 +279,5 @@ Through these projects, I am developing practical experience in:
 
 
 
-**Completed: 3 of 5 projects**
+**Completed: 4 of 5 projects**
 This repository will be updated as I progress through the remaining internship assignments.
